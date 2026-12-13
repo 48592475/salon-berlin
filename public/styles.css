@@ -621,3 +621,20 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
 .nav.scrolled .nav-pole { opacity: 0; transform: translateY(-8px); pointer-events: none; width: 0; margin-right: -14px; }
 @media (max-width: 760px) { .nav.scrolled .nav-pole { margin-right: -10px; } }
 @media (max-width: 760px) { .nav-pole { --pole-scale: .24; } .nav-left { gap: 10px; } }
+
+/* ---------- Foto del equipo (enmarcada como la de la portada) ---------- */
+.team-photo {
+  position: relative; width: min(620px, 100%); margin: 0 auto 4rem; padding: 12px 12px 0;
+  background: var(--paper); transform: rotate(-1.2deg);
+  box-shadow: 0 28px 60px rgba(0,0,0,.6);
+}
+.team-photo.reveal.in { transform: rotate(-1.2deg); }
+.team-photo img { width: 100%; height: auto; filter: contrast(1.05); }
+.team-photo figcaption {
+  font-family: var(--serif); font-style: italic; color: var(--ink); text-align: center; padding: .75rem 0 .9rem; font-size: 1.05rem;
+}
+.team-photo::before { /* cinta */
+  content: ""; position: absolute; top: -13px; left: 50%; width: 120px; height: 26px; transform: translateX(-50%) rotate(2deg);
+  background: rgba(236,227,209,.55); backdrop-filter: blur(2px);
+}
+@media (max-width: 760px) { .team-photo { margin-bottom: 2.6rem; padding: 8px 8px 0; } }
