@@ -515,16 +515,17 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
    Rayas en espiral animadas + sombreado cilíndrico + vidrio.
    =========================================================== */
 .barber-pole {
-  --tube-w: 34px; --tube-h: 210px;
+  --tube-w: 34px;
   --period: 44px;                       /* ancho de un juego de rayas (perpendicular) */
   --v-period: calc(var(--period) * 1.41421); /* cuánto se repite en vertical a 45° */
-  position: fixed; left: 34px; top: 50%; z-index: 45;
-  display: none; flex-direction: column; align-items: center;
-  transform: translateY(-50%);
+  --tube-h: 120px;
+  position: absolute; top: 0; right: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center;
+  transform: scale(.5); transform-origin: top right;
   filter: drop-shadow(8px 12px 14px rgba(0,0,0,.55));
   cursor: pointer;
 }
-@media (min-width: 1360px) { .barber-pole { display: flex; } }
+.hero-text { position: relative; }
 
 /* soporte a la pared */
 .bp-bracket {
@@ -602,40 +603,16 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
   border-radius: 0 0 6px 6px; background: linear-gradient(90deg, #6e6e6e, #e6e6e6 45%, #5a5a5a);
 }
 
-/* cartelito al pasar el mouse */
-.bp-label {
-  position: absolute; left: calc(100% + 14px); top: 50%; white-space: nowrap;
-  transform: translate(-6px, -50%); opacity: 0; pointer-events: none;
-  font-family: var(--cond); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem;
-  background: var(--cream); color: var(--ink); padding: .5rem .8rem; border-radius: var(--radius);
-  transition: opacity .25s, transform .25s;
-}
-.bp-label::before { content: ""; position: absolute; left: -5px; top: 50%; width: 10px; height: 10px; background: var(--cream); transform: translateY(-50%) rotate(45deg); }
-.barber-pole:hover .bp-label, .barber-pole:focus-visible .bp-label { opacity: 1; transform: translate(0, -50%); }
 .barber-pole:hover .bp-stripes { animation-duration: .55s; }      /* gira más rápido */
 .barber-pole:focus-visible { outline: 2px solid var(--brass); outline-offset: 8px; border-radius: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
   .bp-stripes, .bp-globe { animation: none; }
 }
-/* notebooks: versión más chica, pegada al borde */
-@media (min-width: 1100px) and (max-width: 1359px) {
-  .barber-pole { display: flex; left: 8px; transform: translateY(-50%) scale(.66); transform-origin: left center; }
-  .bp-bracket { display: none; }
-}
 
-/* ---------- Poste en la portada (celular y tablet) ---------- */
-.barber-pole.barber-pole--hero { display: none; }
-@media (max-width: 1099px) {
-  .hero-text { position: relative; }
-  .barber-pole.barber-pole--hero {
-    --tube-h: 120px;
-    display: flex; position: absolute; top: -4px; right: 10px; left: auto;
-    transform: scale(.62); transform-origin: top right;
-    filter: drop-shadow(5px 8px 10px rgba(0,0,0,.6));
-  }
-  /* montado en la pared derecha */
-  .barber-pole--hero .bp-bracket { left: auto; right: -34px; }
-  .barber-pole--hero .bp-bracket::before { left: auto; right: -4px; }
-  .hero-logo { width: min(300px, calc(100% - 64px)); }
-}
+
+/* poste en la portada: montado en la pared derecha, al lado del logo */
+.barber-pole .bp-bracket { left: auto; right: -34px; }
+.barber-pole .bp-bracket::before { left: auto; right: -4px; }
+.hero-logo { width: min(320px, calc(100% - 70px)); }
+@media (max-width: 760px) { .barber-pole { transform: scale(.46); } .hero-logo { width: min(290px, calc(100% - 56px)); } }

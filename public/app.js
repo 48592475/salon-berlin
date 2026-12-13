@@ -406,16 +406,6 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
   $$(".reveal").forEach((el) => io.observe(el));
 
-  /* poste de barbería también dentro de la portada (para celular y tablet) */
-  (function heroPole() {
-    const pole = $(".barber-pole"), hero = $(".hero-text");
-    if (!pole || !hero) return;
-    const copy = pole.cloneNode(true);
-    copy.classList.add("barber-pole--hero");
-    copy.querySelector(".bp-label")?.remove();
-    hero.prepend(copy);
-  })();
-
   goto(1);
   renderMine();
   checkHash();
