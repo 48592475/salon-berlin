@@ -57,6 +57,7 @@
       if (API) return call("/bookings", { method: "POST", body: JSON.stringify(p) });
       // demo: mismas reglas que el servidor
       await this.loadBusy();
+      if (load(KEY).some((x) => x.date === p.date && Core.phoneKey(x.tel) === Core.phoneKey(p.tel))) throw Object.assign(new Error(Core.DUP_MSG), { status: 422 });
       const pool = p.barber === "any" ? barbersFor(p.service) : [barber(p.barber)];
       const free = pool.filter((b) => C.isFree(b, p.date, toMin(p.time), offer(b, p.service).min, busy));
       if (!free.length) throw Object.assign(new Error("Ese horario se acaba de ocupar. Elegí otro."), { status: 409 });

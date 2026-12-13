@@ -42,5 +42,9 @@
     return { service, barber, does, offer, barbersFor, worksOn, isFree };
   }
 
-  return { TZ, toMin, toHHMM, ymd, parseYmd, addDays, nowBA, create };
+  // mismo teléfono escrito distinto (011…, +54 9 11…, 15…): comparamos los últimos 8 dígitos
+  const phoneKey = (t) => String(t || "").replace(/\D/g, "").slice(-8);
+  const DUP_MSG = "Ya tenés un turno reservado para ese día con este teléfono. Si querés cambiarlo, cancelalo primero desde «Mis turnos» o escribinos.";
+
+  return { TZ, toMin, toHHMM, ymd, parseYmd, addDays, nowBA, create, phoneKey, DUP_MSG };
 });
