@@ -23,7 +23,7 @@
   const { service, barber, does, offer, barbersFor, worksOn } = C;
   const avatar = (b, cls = "") =>
     b.foto ? `<img src="${h(b.foto)}" alt="${h(b.nombre)}" class="${cls}">`
-           : `<span class="brand-badge ${cls}"><small>BARBERÍA</small>${h(nameOf(b)).toUpperCase()}<small>SALÓN BERLÍN</small></span>`;
+           : `<span class="logo-avatar ${cls}"><img src="img/logo-claro.png" alt=""></span>`;
 
   const ICON_WA = '<svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.2c1.8 1 3.9 1.5 6 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm5.9 15.2c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0c-1.9-.9-3.1-1.7-4.4-3.8-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.4-.3-.5-.6-.6z"/></svg>';
   const ICON_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
@@ -151,7 +151,7 @@
   /* ---------- Galería ---------- */
   (function gallery() {
     $("#galleryGrid").innerHTML = S.galeria.map((g) => `<a href="${h(g.src)}" data-lb><img src="${h(g.src)}" alt="${h(g.alt)}" loading="lazy"></a>`).join("") +
-      (S.instagram ? `<a class="ig-tile" href="https://instagram.com/${h(S.instagram)}" target="_blank" rel="noopener"><span class="brand-badge lg"><small>SALÓN</small>BERLÍN<small>DESDE 1999</small></span><span>Seguinos en Instagram<br>@${h(S.instagram)}</span></a>` : "");
+      (S.instagram ? `<a class="ig-tile" href="https://instagram.com/${h(S.instagram)}" target="_blank" rel="noopener"><img class="ig-logo" src="img/logo-claro.png" alt="Salón Berlín" loading="lazy"><span>Seguinos en Instagram<br>@${h(S.instagram)}</span></a>` : "");
     $$("[data-lb]").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       const lb = document.createElement("div"); lb.className = "lightbox";

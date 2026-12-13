@@ -227,7 +227,7 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
 }
 .barber:hover { transform: translateY(-4px); border-color: rgba(184,149,90,.5); }
 .barber .avatar { position: relative; margin: 0 auto 1.2rem; width: 120px; height: 120px; }
-.barber .avatar img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; filter: grayscale(1); border: 3px solid var(--cream); }
+.barber .avatar > img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; filter: grayscale(1); border: 3px solid var(--cream); }
 .barber h3 { font-size: 1.55rem; }
 .barber .role { font-family: var(--cond); text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; color: var(--brass); margin: .3rem 0 1rem; }
 .barber .from { font-size: .88rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -279,8 +279,8 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
 .choice small { color: #6e655a; }
 .choice .c-price { font-family: var(--cond); font-weight: 600; font-size: 1.05rem; margin-top: .3rem; }
 .choice.barber-choice { flex-direction: row; align-items: center; gap: .9rem; }
-.choice.barber-choice .brand-badge, .choice.barber-choice img { flex: 0 0 52px; width: 52px; height: 52px; font-size: .64rem; box-shadow: none; }
-.choice.barber-choice img { border-radius: 50%; object-fit: cover; }
+.choice.barber-choice .brand-badge, .choice.barber-choice > img { flex: 0 0 52px; width: 52px; height: 52px; font-size: .64rem; box-shadow: none; }
+.choice.barber-choice > img { border-radius: 50%; object-fit: cover; }
 .choice.any { border-style: dashed; }
 .choice.any .any-ic { flex: 0 0 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--cream); font-size: 1.4rem; }
 
@@ -486,3 +486,18 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
 }
 .modal .btn { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 .modal .btn:hover { background: var(--red); border-color: var(--red); }
+
+/* ---------- Logo ---------- */
+.brand-logo { height: 58px; width: auto; transition: height .3s; }
+.nav.scrolled .brand-logo { height: 46px; }
+.hero-logo { width: min(340px, 78vw); height: auto; margin: 0 0 1.8rem -6px; filter: drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
+.footer-logo { height: 52px; width: auto; }
+.ig-logo { width: 70%; max-width: 260px; height: auto; }
+.logo-avatar {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--ink); border: 2px solid var(--cream); box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px rgba(236,227,209,.35); overflow: hidden;
+}
+.logo-avatar img { width: 82%; height: auto; }
+.logo-avatar.lg { width: 120px; height: 120px; border-width: 3px; }
+.choice.barber-choice .logo-avatar { flex: 0 0 52px; width: 52px; height: 52px; box-shadow: none; border-width: 1.5px; }
+@media (max-width: 760px) { .brand-logo { height: 46px; } .hero-logo { margin-left: -4px; } }

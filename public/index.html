@@ -8,13 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#0e0d0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Salón Berlín · Barbería en Palermo desde 1999" />
+  <meta property="og:description" content="Cortes, barba y afeitado a navaja en Gurruchaga 1481, Palermo. Reservá tu turno online." />
+  <meta property="og:image" content="img/fachada.jpg" />
+  <meta property="og:locale" content="es_AR" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- NAV -->
   <header class="nav" id="nav">
     <a href="#inicio" class="brand" aria-label="Inicio">
-      <span class="brand-badge"><small>SALÓN</small>BERLÍN<small>DESDE 1999</small></span>
+      <img class="brand-logo" src="img/logo-claro.png" alt="Salón Berlín · Barbería · Peluquería" width="1343" height="697" />
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#nosotros">Nosotros</a>
@@ -32,6 +42,7 @@
     <div class="hero-bg" style="background-image:url('img/fachada.jpg')"></div>
     <div class="hero-inner">
       <div class="hero-text reveal">
+        <img class="hero-logo" src="img/logo-claro.png" alt="Salón Berlín · Barbería · Peluquería" width="1343" height="697" />
         <p class="eyebrow">Barbería clásica · Palermo · Buenos Aires</p>
         <h1>Oficio, navaja<br /><em>y buena charla.</em></h1>
         <p class="lead" data-bind="descripcion"></p>
@@ -217,7 +228,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="brand-badge sm"><small>SALÓN</small>BERLÍN<small>DESDE 1999</small></span>
+      <img class="footer-logo" src="img/logo-claro.png" alt="Salón Berlín" width="1343" height="697" loading="lazy" />
       <p>© <span id="year"></span> Salón Berlín · Gurruchaga 1481, Palermo, CABA</p>
       <a href="#admin" class="muted small">Panel de turnos</a>
     </div>
