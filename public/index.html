@@ -246,7 +246,7 @@
     <div class="container footer-inner">
       <img class="footer-logo" src="img/logo-claro.png" alt="Salón Berlín" width="1343" height="697" loading="lazy" />
       <p>© <span id="year"></span> Salón Berlín · Gurruchaga 1481, Palermo, CABA</p>
-      <a href="#admin" class="muted small">Panel de turnos</a>
+      <a href="#admin" class="muted small">Acceso administrador</a>
     </div>
   </footer>
 
@@ -260,7 +260,7 @@
     <div class="modal-box">
       <button class="modal-close" id="adminClose" aria-label="Cerrar">×</button>
       <div id="adminLogin">
-        <h3>Panel de turnos</h3>
+        <h3>Acceso administrador</h3>
         <p class="muted">Ingresá la clave del local.</p>
         <form id="adminForm" class="form"><input type="password" name="clave" placeholder="Clave" /><button class="btn">Entrar</button></form>
         <p class="form-error" id="adminError"></p>
@@ -274,6 +274,10 @@
           <button class="btn btn-sm" id="adminRefresh" type="button">Actualizar</button>
         </div>
         <div id="adminList"></div>
+        <section class="gcal-box" id="gcalBox" hidden>
+          <h4><span class="gcal-ic" aria-hidden="true">📅</span> Google Calendar</h4>
+          <div id="gcalContent"><p class="muted small">Cargando…</p></div>
+        </section>
         <button class="link" id="adminLogout" type="button">Cerrar sesión</button>
       </div>
     </div>

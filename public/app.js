@@ -362,15 +362,58 @@
     try { await Store.adminList(pass, nowBA().date); setPass(pass); $("#adminError").textContent = ""; e.target.reset(); openAdmin(); }
     catch (ex) { $("#adminError").textContent = ex.message; }
   });
-  $("#adminLogout").onclick = () => { setPass(null); openAdmin(); };
+  $("#adminLogout").onclick = () => { setPass(null); delete $("#gcalBox").dataset.loaded; openAdmin(); };
   $("#adminBarber").innerHTML = `<option value="">Todos los barberos</option>` + S.equipo.map((b) => `<option value="${b.id}">${h(b.nombre)}</option>`).join("");
   $("#adminDate").value = nowBA().date;
   $("#adminBarber").onchange = $("#adminDate").onchange = renderAdmin;
   $("#adminRefresh").onclick = renderAdmin;
+
+  /* ---------- Google Calendar (en el panel) ---------- */
+  const gSubscribe = (url) => `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(url.replace(/^https?:/, "webcal:"))}`;
+  async function renderGcal() {
+    const box = $("#gcalBox"), el = $("#gcalContent");
+    if (!API) { box.hidden = true; return; }
+    box.hidden = false;
+    let info;
+    try { info = await call("/admin/calendar", { headers: { Authorization: `Bearer ${getPass()}` } }); }
+    catch (ex) { el.innerHTML = `<p class="form-error">${h(ex.message)}</p>`; return; }
+    const barberos = info.barberos.map((b) => `
+      <li><span>${h(b.nombre)}</span>
+        <span class="gcal-actions"><a href="${gSubscribe(b.url)}" target="_blank" rel="noopener">Agregar a Google</a>
+        <button type="button" data-copy="${h(b.url)}">Copiar enlace</button></span></li>`).join("");
+    el.innerHTML = (info.googleSync ? `
+        <p class="gcal-status ok">● Sincronización instantánea activa: cada reserva aparece en tu Google Calendar en el momento, y las cancelaciones se borran.</p>
+        <div class="gcal-main">
+          <a class="btn btn-sm" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener">Abrir Google Calendar</a>
+          <button class="btn btn-sm btn-outline" type="button" id="gcalTest">Probar conexión</button>
+          <button class="btn btn-sm btn-outline" type="button" id="gcalSync">Pasar turnos existentes</button>
+        </div>
+        <p class="muted small" id="gcalMsg"></p>`
+      : `
+        <p class="muted small">Agregá todos los turnos a tu Google Calendar con un clic. Cada evento trae cliente, teléfono, WhatsApp, servicio, barbero, precio y nota.</p>
+        <div class="gcal-main">
+          <a class="btn btn-sm" href="${gSubscribe(info.todos)}" target="_blank" rel="noopener">Ver todos los turnos en Google Calendar</a>
+          <button class="btn btn-sm btn-outline" type="button" data-copy="${h(info.todos)}">Copiar enlace</button>
+        </div>
+        <p class="gcal-status">Google actualiza este calendario cada algunas horas. Para que cada turno aparezca al instante, activá la sincronización instantánea (ver guía GOOGLE-CALENDAR.md).</p>`) + `
+      <details class="gcal-barbers"><summary>Calendario de cada barbero (para su celular)</summary>
+        <ul>${barberos}</ul>
+        <p class="muted small">Cada barbero lo abre con su cuenta de Google y ve solo sus turnos. No compartas estos enlaces públicamente: muestran datos de los clientes.</p>
+      </details>`;
+    $$("[data-copy]", el).forEach((b) => (b.onclick = async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); toast("Enlace copiado."); }
+      catch { prompt("Copiá este enlace:", b.dataset.copy); }
+    }));
+    const msg = (t, bad) => { const m = $("#gcalMsg"); if (m) { m.textContent = t; m.style.color = bad ? "var(--red)" : ""; } };
+    const auth = () => ({ method: "POST", headers: { Authorization: `Bearer ${getPass()}` } });
+    const t = $("#gcalTest"); if (t) t.onclick = async () => { msg("Probando…"); try { const r = await call("/admin/calendar/test", auth()); msg(`✓ Conectado al calendario "${r.calendario}".`); } catch (ex) { msg(ex.message, true); } };
+    const sy = $("#gcalSync"); if (sy) sy.onclick = async () => { msg("Pasando turnos…"); try { const r = await call("/admin/calendar/sync", auth()); msg(`✓ ${r.ok} turnos en Google Calendar${r.errores ? ` · ${r.errores} con error: ${r.ultimoError}` : ""}.`, !!r.errores); } catch (ex) { msg(ex.message, true); } };
+  }
   async function renderAdmin() {
     const bid = $("#adminBarber").value, date = $("#adminDate").value, pass = getPass();
     $("#adminMode").textContent = API ? "" : "Modo demo: estás viendo solo los turnos guardados en este navegador. Con el servidor activo se ven los de todos los clientes.";
     $("#adminLogout").hidden = !API;
+    if (!$("#gcalBox").dataset.loaded && API) { $("#gcalBox").dataset.loaded = "1"; renderGcal(); }
     $("#adminList").innerHTML = `<div class="adm-empty">Cargando…</div>`;
     let list;
     try { list = await Store.adminList(pass, date, bid); }

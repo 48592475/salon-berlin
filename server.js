@@ -12,12 +12,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createApi } = require("./lib/api.js");
 const { fileStore } = require("./lib/stores.js");
+const gcalLib = require("./lib/gcal.js");
 const S = require("./public/config.js");
 
 const PUBLIC = path.join(__dirname, "public");
 const PORT = Number(process.env.PORT) || 3000;
 const store = fileStore(path.resolve(process.env.DATA_DIR || path.join(__dirname, "data")));
-const api = createApi({ S, store, adminPassword: process.env.ADMIN_PASSWORD || "", log: console.log });
+const gcal = gcalLib.fromEnv(process.env, { S });
+const api = createApi({ S, store, gcal, adminPassword: process.env.ADMIN_PASSWORD || "", log: console.log });
 
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon" };
 const SEC = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN" };
@@ -66,5 +68,6 @@ http.createServer(async (req, res) => {
 }).listen(PORT, () => {
   console.log(`Salón Berlín → http://localhost:${PORT}`);
   console.log(`Turnos guardados en ${store.file}`);
+  console.log(`Google Calendar instantáneo: ${gcal ? "activado" : "no configurado"}`);
   if (!process.env.ADMIN_PASSWORD) console.warn("⚠️  ADMIN_PASSWORD no está configurada: el panel de turnos queda deshabilitado.");
 });
