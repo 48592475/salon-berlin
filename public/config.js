@@ -3,7 +3,7 @@
    Este es el único archivo que hay que editar para usar
    la web con otra peluquería o barbería.
    ========================================================= */
-window.SITE = {
+const SITE = {
   nombre: "Salón Berlín",
   eslogan: "Barbería clásica en Palermo · Desde 1999",
   frase: "La barba o la vida.",
@@ -72,7 +72,11 @@ window.SITE = {
     { src: "img/fachada-bn.jpg", alt: "La vereda de Gurruchaga en blanco y negro" },
   ],
 
-  /* Dirección de la API de turnos. "/api" = el mismo servidor que sirve la web (server.js).
-     La clave del panel NO va acá: se configura en el servidor (ADMIN_PASSWORD). */
+  /* Dirección de la API de turnos ("/api" = el mismo sitio).
+     La clave del panel NO va acá: se configura en el hosting (ADMIN_PASSWORD). */
   api: "/api",
 };
+
+/* Lo usan la web (window.SITE) y el servidor (require). No tocar. */
+if (typeof module === "object" && module.exports) module.exports = SITE;
+else window.SITE = SITE;

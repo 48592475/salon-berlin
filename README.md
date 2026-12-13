@@ -1,47 +1,46 @@
 # Salón Berlín: web + sistema de turnos
 
-## Cómo funciona
-- `server.js` sirve la web y guarda los turnos en `data/turnos.json`. No usa librerías externas, solo Node.js 18 o más nuevo.
-- Todos los clientes ven la misma agenda: si alguien reserva a las 11:00 con Fernando, ese horario aparece ocupado para los demás.
-- El servidor revisa cada reserva antes de guardarla: barbero, servicio, horario de atención, duración y superposición con otros turnos. No se puede saltear desde el navegador.
-- La clave del panel está guardada en el servidor, no en la web.
-- Si abrís `index.html` con doble clic, sin servidor, la web funciona en **modo demo** y guarda los turnos solo en ese navegador.
+Web de la barbería con servicios, precios, equipo, galería, contacto y reservas online por barbero, más un panel de turnos para el local.
 
-## Probarlo en tu computadora
-1. Instalá Node.js (https://nodejs.org).
-2. En esta carpeta, ejecutá:
-   ```
-   ADMIN_PASSWORD=una-clave-segura npm start
-   ```
-   En Windows (PowerShell): `$env:ADMIN_PASSWORD="una-clave-segura"; npm start`
-3. Abrí http://localhost:3000. El panel está en http://localhost:3000/#admin
+## Publicar (gratis)
+Paso a paso en **[PUBLICAR-EN-NETLIFY.md](PUBLICAR-EN-NETLIFY.md)**. El repositorio ya trae `netlify.toml`, así que Netlify se configura solo.
 
-## Publicarlo en internet
-Paso a paso para Render: ver **PUBLICAR-EN-RENDER.md** (ya incluye `render.yaml`).
+## Estructura
+```
+public/             la web, que se publica tal cual
+  config.js         ← TODO LO EDITABLE: datos del local, horarios, servicios, precios, barberos
+  index.html, styles.css, app.js, img/
+  booking-core.js   reglas de disponibilidad, compartidas entre la web y el servidor
+lib/api.js          API de turnos, independiente del hosting
+lib/stores.js       dónde se guardan los turnos: Netlify Blobs o un archivo JSON
+netlify/functions/  la API corriendo en Netlify
+server.js           servidor Node opcional, por si algún día se usa otro hosting o un VPS
+```
 
-Sirve cualquier hosting que corra Node.js, por ejemplo Render, Railway, Fly.io o un VPS.
-- Comando de inicio: `npm start`
-- Variables de entorno:
-  - `ADMIN_PASSWORD`: la clave del panel. **Obligatoria**: sin ella el panel queda deshabilitado.
-  - `DATA_DIR`: carpeta donde se guardan los turnos. Tiene que estar en un **disco persistente**, porque si no, los turnos se borran cada vez que el hosting reinicia.
-  - `PORT`: la suelen poner los hostings automáticamente.
-- Ejemplo en Render: creá un "Web Service", agregá un "Disk" montado en `/var/data` y poné `DATA_DIR=/var/data`.
-- Hacé copias de seguridad de `turnos.json` cada tanto.
+## Cómo funcionan las reservas
+- Todos los clientes comparten la misma agenda. El servidor revisa cada reserva antes de guardarla: barbero, servicio, horario de atención, duración y superposición con otros turnos.
+- Si dos personas reservan el mismo horario al mismo tiempo, entra solo una. Los turnos se guardan con escrituras atómicas por día.
+- El precio lo calcula el servidor según el barbero. Por ejemplo, Fernando Elo tiene precios propios.
+- El cliente puede cancelar su turno desde el mismo dispositivo. El local puede cancelar cualquiera desde el panel (`/#admin`).
+- La clave del panel (`ADMIN_PASSWORD`) se configura en el hosting y no aparece en la web.
+- Si abrís `public/index.html` con doble clic, sin servidor, la web funciona en **modo demo** y guarda los turnos solo en ese navegador.
+
+## Probar en tu computadora
+Con Node.js instalado:
+```
+ADMIN_PASSWORD=una-clave npm start
+```
+Después abrí http://localhost:3000. Los turnos se guardan en `data/turnos.json`.
 
 ## API
 | Método | Ruta | Qué hace |
 |---|---|---|
 | GET | `/api/busy?from=AAAA-MM-DD&to=AAAA-MM-DD` | Horarios ocupados, sin datos personales |
 | POST | `/api/bookings` | Crea un turno. Devuelve el código y un token para cancelarlo |
-| DELETE | `/api/bookings/:id` | Cancela un turno. Lo puede hacer el cliente (header `X-Cancel-Token`) o el admin (`Authorization: Bearer <clave>`) |
-| GET | `/api/admin/bookings?date=&barber=` | Lista de turnos con datos del cliente (solo admin) |
-
-## Archivos
-- `config.js`: **todo lo editable**: datos del local, horarios, servicios, precios, barberos y fotos. Lo usan la web y el servidor; después de editarlo, reiniciá el servidor.
-- `booking-core.js`: las reglas de disponibilidad, compartidas entre la web y el servidor.
-- `app.js`: la interfaz. `styles.css`: el diseño. `img/`: las fotos.
+| DELETE | `/api/bookings/:id` | Cancela un turno. Lo puede hacer el cliente (`X-Cancel-Token`) o el admin (`Authorization: Bearer <clave>`) |
+| GET | `/api/admin/bookings?date=AAAA-MM-DD&barber=` | Turnos de un día con datos del cliente (solo admin) |
 
 ## Datos que faltan completar
 - Horarios reales. Ahora dice lun–vie 10–20, sáb 10–18 y domingo cerrado.
-- WhatsApp de cada barbero (`whatsapp: "54911..."` en cada uno), Instagram y email.
-- Fotos de cada barbero (`foto: "img/nombre.jpg"`).
+- WhatsApp de cada barbero (`whatsapp: "54911..."`), Instagram y email.
+- Fotos de cada barbero (`foto: "img/nombre.jpg"`, con la imagen en `public/img/`).

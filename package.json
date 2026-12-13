@@ -1,11 +1,14 @@
 {
   "name": "salon-berlin",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Web y sistema de turnos de Salón Berlín",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
   },
   "engines": {
     "node": ">=18"
