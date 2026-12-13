@@ -1,0 +1,78 @@
+/* =========================================================
+   CONFIGURACIÓN DEL NEGOCIO
+   Este es el único archivo que hay que editar para usar
+   la web con otra peluquería o barbería.
+   ========================================================= */
+window.SITE = {
+  nombre: "Salón Berlín",
+  eslogan: "Barbería clásica en Palermo · Desde 1999",
+  frase: "La barba o la vida.",
+  descripcion:
+    "Desde 1999 en la misma esquina de Palermo. Navaja, toalla caliente, buena música y un sillón Chesterfield para esperar tu turno. Cortes clásicos y modernos hechos con oficio, sin apuro.",
+
+  direccion: "Gurruchaga 1481, C1414DIC, Palermo, CABA",
+  telefono: "011 7104-0686",
+  telefonoLink: "+541171040686",
+  whatsapp: "5491171040686", // formato internacional sin "+" (confirmar número de WhatsApp)
+  email: "", // opcional: si se completa, aparece en Contacto
+  instagram: "salonberlin", // ⚠️ confirmar usuario
+  mapsQuery: "Gurruchaga 1481, C1414DIC, Buenos Aires",
+
+  moneda: "ARS",
+
+  /* Horario: 0 = domingo … 6 = sábado. null = cerrado. ⚠️ confirmar */
+  horario: {
+    0: null,
+    1: ["10:00", "20:00"],
+    2: ["10:00", "20:00"],
+    3: ["10:00", "20:00"],
+    4: ["10:00", "20:00"],
+    5: ["10:00", "20:00"],
+    6: ["10:00", "18:00"],
+  },
+  intervaloMin: 30, // cada cuánto se ofrecen turnos
+  diasReserva: 21, // cuántos días hacia adelante se puede reservar
+
+  /* Servicios y precios generales (precio en ARS, duración en minutos) */
+  servicios: [
+    { id: "corte", cat: "Clásicos", nombre: "Corte de cabello", desc: "Tijera y/o máquina, terminación prolija.", min: 30, precio: 40000 },
+    { id: "barba", cat: "Clásicos", nombre: "Recorte de barba", desc: "Diseño, rebaje y perfilado.", min: 30, precio: 30000 },
+    { id: "afeitado", cat: "Clásicos", nombre: "Afeitada tradicional", desc: "Navaja, toalla caliente y bálsamo.", min: 30, precio: 58000 },
+    { id: "corte-barba", cat: "Combos", nombre: "Corte de cabello + Recorte de barba", desc: "Corte completo y barba prolija.", min: 60, precio: 65000 },
+    { id: "corte-afeitado", cat: "Combos", nombre: "Corte de cabello + Afeitada tradicional", desc: "El ritual completo: corte y navaja.", min: 60, precio: 86000 },
+  ],
+
+  /* Equipo. Cada profesional puede tener:
+     - servicios: ids que realiza (si se omite, hace todos)
+     - precios: precio/duración propios que reemplazan al general
+     - whatsapp / instagram propios (si se omiten, se usan los del local)
+     - dias: días que atiende (0 dom … 6 sáb; si se omite, todos los días abiertos)
+     - foto: ruta a imagen; vacía = insignia del local */
+  equipo: [
+    { id: "damian", nombre: "Damián", rol: "Barbero" },
+    {
+      id: "fernando", nombre: "Fernando Elo", corto: "Fernando", rol: "Barbero senior",
+      servicios: ["corte", "corte-barba", "barba"],
+      precios: {
+        "corte": { precio: 55000, min: 60 },
+        "corte-barba": { precio: 80000, min: 60 },
+        "barba": { precio: 42000, min: 60 },
+      },
+    },
+    { id: "juan", nombre: "Juan", rol: "Barbero" },
+    { id: "matias", nombre: "Matías", rol: "Barbero" },
+    { id: "mauro", nombre: "Mauro", rol: "Barbero" },
+    { id: "nacho", nombre: "Nacho", rol: "Barbero" },
+    { id: "victor", nombre: "Víctor", rol: "Barbero" },
+  ],
+
+  galeria: [
+    { src: "img/fachada.jpg", alt: "Fachada de Salón Berlín con el poste de barbería" },
+    { src: "img/interior.jpg", alt: "Interior del salón, sillón Chesterfield" },
+    { src: "img/fachada-bn.jpg", alt: "La vereda de Gurruchaga en blanco y negro" },
+  ],
+
+  /* Dirección de la API de turnos. "/api" = el mismo servidor que sirve la web (server.js).
+     La clave del panel NO va acá: se configura en el servidor (ADMIN_PASSWORD). */
+  api: "/api",
+};

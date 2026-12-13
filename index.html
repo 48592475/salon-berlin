@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salón Berlín · Barbería en Palermo desde 1999</title>
+  <meta name="description" content="Salón Berlín, barbería clásica en Gurruchaga 1481, Palermo, Buenos Aires. Cortes, barba y afeitado a navaja. Reservá tu turno online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="brand" aria-label="Inicio">
+      <span class="brand-badge"><small>SALÓN</small>BERLÍN<small>DESDE 1999</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#reservar" class="btn btn-sm">Reservar turno</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg" style="background-image:url('img/fachada.jpg')"></div>
+    <div class="hero-inner">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Barbería clásica · Palermo · Buenos Aires</p>
+        <h1>Oficio, navaja<br /><em>y buena charla.</em></h1>
+        <p class="lead" data-bind="descripcion"></p>
+        <div class="hero-cta">
+          <a href="#reservar" class="btn">Reservar turno</a>
+          <a href="#servicios" class="btn btn-ghost">Ver precios</a>
+        </div>
+        <div class="hero-status" id="openStatus"></div>
+      </div>
+      <figure class="hero-photo reveal">
+        <img src="img/fachada.jpg" alt="Fachada de Salón Berlín" />
+        <figcaption>Gurruchaga 1481</figcaption>
+      </figure>
+    </div>
+    <div class="pole-strip" aria-hidden="true"></div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="section about" id="nosotros">
+    <div class="container about-grid">
+      <div class="about-photos reveal">
+        <img class="ph-main" src="img/interior.jpg" alt="Interior de Salón Berlín" />
+        <img class="ph-sec" src="img/fachada-bn.jpg" alt="Vereda de Salón Berlín" />
+      </div>
+      <div class="about-text reveal">
+        <p class="eyebrow">Nuestra historia</p>
+        <h2>Más de 25 años<br />en la misma vereda.</h2>
+        <p>Desde 1999 en una casona de Gurruchaga, con una idea simple: hacer las cosas como se hacían antes. Hoy seguimos acá, con el mismo poste girando en la puerta.</p>
+        <p>Toalla caliente, navaja, buena música y el diario en la mesita. Venís por el corte, te quedás por el rato.</p>
+        <blockquote>“<span data-bind="frase"></span>”</blockquote>
+        <div class="stats">
+          <div><strong>1999</strong><span>Desde</span></div>
+          <div><strong>7</strong><span>Barberos</span></div>
+          <div><strong>Palermo</strong><span>Buenos Aires</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section services" id="servicios">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Carta de servicios</p>
+        <h2>Servicios y precios</h2>
+        <p class="muted">Precios finales en pesos. Aceptamos efectivo, débito, crédito y transferencia.</p>
+      </div>
+      <div class="price-menu reveal" id="priceMenu"></div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="section team" id="equipo">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Las manos detrás del sillón</p>
+        <h2>Nuestro equipo</h2>
+        <p class="muted">Elegí con quién atenderte. Cada barbero tiene su agenda y su contacto directo.</p>
+      </div>
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <!-- RESERVAS -->
+  <section class="section booking" id="reservar">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Turnos online</p>
+        <h2>Reservá tu turno</h2>
+        <p class="muted">En menos de un minuto. Te confirmamos por WhatsApp.</p>
+      </div>
+
+      <div class="booking-card reveal">
+        <ol class="steps" id="steps">
+          <li data-step="1" class="active"><span>1</span>Servicio</li>
+          <li data-step="2"><span>2</span>Barbero</li>
+          <li data-step="3"><span>3</span>Día y hora</li>
+          <li data-step="4"><span>4</span>Tus datos</li>
+        </ol>
+
+        <div class="booking-body">
+          <div class="step-panel active" data-panel="1">
+            <h3>¿Qué te hacemos?</h3>
+            <div class="choice-grid" id="chooseService"></div>
+          </div>
+
+          <div class="step-panel" data-panel="2">
+            <h3>¿Con quién?</h3>
+            <div class="choice-grid" id="chooseBarber"></div>
+          </div>
+
+          <div class="step-panel" data-panel="3">
+            <h3>Elegí día y horario</h3>
+            <div class="days" id="chooseDay"></div>
+            <div class="slots" id="chooseSlot"></div>
+          </div>
+
+          <div class="step-panel" data-panel="4">
+            <h3>Tus datos</h3>
+            <form id="bookingForm" class="form" novalidate>
+              <div class="row">
+                <label>Nombre y apellido<input name="nombre" required autocomplete="name" /></label>
+                <label>Teléfono / WhatsApp<input name="tel" required type="tel" autocomplete="tel" placeholder="11 1234-5678" /></label>
+              </div>
+              <label>Email (opcional)<input name="email" type="email" autocomplete="email" /></label>
+              <label>Comentarios (opcional)<textarea name="nota" rows="2" placeholder="Ej: quiero mantener el largo arriba"></textarea></label>
+              <p class="form-error" id="formError"></p>
+              <button class="btn btn-block" type="submit">Confirmar reserva</button>
+            </form>
+          </div>
+
+          <div class="step-panel" data-panel="5">
+            <div class="success">
+              <div class="success-icon">✓</div>
+              <h3>¡Turno reservado!</h3>
+              <div class="ticket" id="ticket"></div>
+              <div class="success-actions">
+                <a class="btn" id="waConfirm" target="_blank" rel="noopener">Enviar confirmación por WhatsApp</a>
+                <a class="btn btn-ghost" id="calLink" download="turno-salon-berlin.ics">Agregar al calendario</a>
+              </div>
+              <button class="link" id="newBooking">Hacer otra reserva</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary" id="summary">
+          <h4>Tu reserva</h4>
+          <dl>
+            <dt>Servicio</dt><dd id="sumService">—</dd>
+            <dt>Barbero</dt><dd id="sumBarber">—</dd>
+            <dt>Fecha</dt><dd id="sumDate">—</dd>
+            <dt>Hora</dt><dd id="sumTime">—</dd>
+          </dl>
+          <div class="sum-total"><span>Total</span><strong id="sumPrice">—</strong></div>
+          <button class="btn btn-ghost btn-block" id="backBtn" hidden>← Volver</button>
+        </aside>
+      </div>
+
+      <div class="my-bookings reveal" id="myBookings"></div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section gallery" id="galeria">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">@salonberlin</p>
+        <h2>Galería</h2>
+      </div>
+      <div class="gallery-grid reveal" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- FRASE -->
+  <section class="quote-band">
+    <div class="container reveal">
+      <p class="big-quote">Venís por el corte,<br /><em>te quedás por el rato.</em></p>
+      <a href="#reservar" class="btn">Reservá tu lugar en el sillón</a>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section contact" id="contacto">
+    <div class="container contact-grid">
+      <div class="contact-info reveal">
+        <p class="eyebrow">Visitanos</p>
+        <h2>Contacto</h2>
+        <ul class="contact-list">
+          <li><span class="ic">⌖</span><div><strong>Dirección</strong><a id="addrLink" target="_blank" rel="noopener" data-bind="direccion"></a></div></li>
+          <li><span class="ic">☎</span><div><strong>Teléfono</strong><a id="telLink" data-bind="telefono"></a></div></li>
+          <li><span class="ic">✆</span><div><strong>WhatsApp</strong><a id="waLink" target="_blank" rel="noopener">Escribinos</a></div></li>
+          <li><span class="ic">✉</span><div><strong>Email</strong><a id="mailLink" data-bind="email"></a></div></li>
+          <li><span class="ic">◎</span><div><strong>Instagram</strong><a id="igLink" target="_blank" rel="noopener"></a></div></li>
+        </ul>
+        <h3 class="hours-title">Horarios</h3>
+        <table class="hours" id="hoursTable"></table>
+      </div>
+      <div class="map reveal">
+        <iframe id="mapFrame" title="Mapa Salón Berlín" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="brand-badge sm"><small>SALÓN</small>BERLÍN<small>DESDE 1999</small></span>
+      <p>© <span id="year"></span> Salón Berlín · Gurruchaga 1481, Palermo, CABA</p>
+      <a href="#admin" class="muted small">Panel de turnos</a>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.2c1.8 1 3.9 1.5 6 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26 16 26zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0c-1.9-.9-3.1-1.7-4.4-3.8-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.4-.3-.5-.6-.6z"/></svg>
+  </a>
+
+  <!-- PANEL ADMIN -->
+  <div class="modal" id="adminModal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="adminClose" aria-label="Cerrar">×</button>
+      <div id="adminLogin">
+        <h3>Panel de turnos</h3>
+        <p class="muted">Ingresá la clave del local.</p>
+        <form id="adminForm" class="form"><input type="password" name="clave" placeholder="Clave" /><button class="btn">Entrar</button></form>
+        <p class="form-error" id="adminError"></p>
+      </div>
+      <div id="adminPanel" hidden>
+        <h3>Agenda por barbero</h3>
+        <p class="muted small" id="adminMode"></p>
+        <div class="admin-tools">
+          <select id="adminBarber"></select>
+          <input type="date" id="adminDate" />
+          <button class="btn btn-sm" id="adminRefresh" type="button">Actualizar</button>
+        </div>
+        <div id="adminList"></div>
+        <button class="link" id="adminLogout" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="booking-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

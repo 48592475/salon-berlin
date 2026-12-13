@@ -1,0 +1,13 @@
+{
+  "name": "salon-berlin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web y sistema de turnos de Salón Berlín",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
