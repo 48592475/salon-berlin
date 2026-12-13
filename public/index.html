@@ -23,9 +23,21 @@
 <body>
   <!-- NAV -->
   <header class="nav" id="nav">
-    <a href="#inicio" class="brand" aria-label="Inicio">
-      <img class="brand-logo" src="img/logo-claro.png" alt="Salón Berlín · Barbería · Peluquería" width="1343" height="697" />
-    </a>
+    <div class="nav-left">
+      <a href="#inicio" class="brand" aria-label="Inicio">
+        <img class="brand-logo" src="img/logo-claro.png" alt="Salón Berlín · Barbería · Peluquería" width="1343" height="697" />
+      </a>
+      <!-- Poste de barbería 3D (solo visible arriba, en la portada) -->
+      <span class="nav-pole">
+        <a href="#reservar" class="barber-pole" aria-label="Reservar turno" title="Reservá tu turno">
+          <span class="bp-globe" aria-hidden="true"></span>
+          <span class="bp-cap" aria-hidden="true"></span>
+          <span class="bp-tube" aria-hidden="true"><span class="bp-stripes"></span><span class="bp-glass"></span></span>
+          <span class="bp-cap bp-cap--bottom" aria-hidden="true"></span>
+          <span class="bp-base" aria-hidden="true"></span>
+        </a>
+      </span>
+    </div>
     <nav class="nav-links" id="navLinks">
       <a href="#nosotros">Nosotros</a>
       <a href="#servicios">Servicios</a>
@@ -42,15 +54,6 @@
     <div class="hero-bg" style="background-image:url('img/fachada.jpg')"></div>
     <div class="hero-inner">
       <div class="hero-text reveal">
-        <!-- Poste de barbería 3D -->
-        <a href="#reservar" class="barber-pole" aria-label="Reservar turno" title="Reservá tu turno">
-          <span class="bp-bracket" aria-hidden="true"></span>
-          <span class="bp-globe" aria-hidden="true"></span>
-          <span class="bp-cap" aria-hidden="true"></span>
-          <span class="bp-tube" aria-hidden="true"><span class="bp-stripes"></span><span class="bp-glass"></span></span>
-          <span class="bp-cap bp-cap--bottom" aria-hidden="true"></span>
-          <span class="bp-base" aria-hidden="true"></span>
-        </a>
         <img class="hero-logo" src="img/logo-claro.png" alt="Salón Berlín · Barbería · Peluquería" width="1343" height="697" />
         <p class="eyebrow">Barbería clásica · Palermo · Buenos Aires</p>
         <h1>Oficio, navaja<br /><em>y buena charla.</em></h1>

@@ -518,14 +518,13 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
   --tube-w: 34px;
   --period: 44px;                       /* ancho de un juego de rayas (perpendicular) */
   --v-period: calc(var(--period) * 1.41421); /* cuánto se repite en vertical a 45° */
-  --tube-h: 120px;
-  position: absolute; top: 0; right: 0; z-index: 3;
+  --tube-h: 92px;
+  position: absolute; top: 0; left: 0;
   display: flex; flex-direction: column; align-items: center;
-  transform: scale(.5); transform-origin: top right;
-  filter: drop-shadow(8px 12px 14px rgba(0,0,0,.55));
+  transform: scale(var(--pole-scale, .28)); transform-origin: top left;
+  filter: drop-shadow(4px 6px 8px rgba(0,0,0,.6));
   cursor: pointer;
 }
-.hero-text { position: relative; }
 
 /* soporte a la pared */
 .bp-bracket {
@@ -611,8 +610,13 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
 }
 
 
-/* poste en la portada: montado en la pared derecha, al lado del logo */
-.barber-pole .bp-bracket { left: auto; right: -34px; }
-.barber-pole .bp-bracket::before { left: auto; right: -4px; }
-.hero-logo { width: min(320px, calc(100% - 70px)); }
-@media (max-width: 760px) { .barber-pole { transform: scale(.46); } .hero-logo { width: min(290px, calc(100% - 56px)); } }
+/* poste en el menú, al lado del logo: visible solo arriba (portada) */
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.nav-pole {
+  --pole-scale: .28;
+  position: relative; display: block; flex: 0 0 auto;
+  width: calc(46px * var(--pole-scale)); height: calc(205px * var(--pole-scale));
+  transition: opacity .35s, transform .35s, width .35s;
+}
+.nav.scrolled .nav-pole { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+@media (max-width: 760px) { .nav-pole { --pole-scale: .24; } .nav-left { gap: 10px; } }
