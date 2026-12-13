@@ -49,7 +49,7 @@ const SITE = {
      - dias: días que atiende (0 dom … 6 sáb; si se omite, todos los días abiertos)
      - foto: ruta a imagen; vacía = insignia del local */
   equipo: [
-    { id: "damian", nombre: "Damián", rol: "Barbero" },
+    { id: "damian", nombre: "Damián Pierazzoli", corto: "Damián", rol: "Barbero" },
     {
       id: "fernando", nombre: "Fernando Elo", corto: "Fernando", rol: "Barbero senior",
       servicios: ["corte", "corte-barba", "barba"],
@@ -59,11 +59,11 @@ const SITE = {
         "barba": { precio: 42000, min: 60 },
       },
     },
-    { id: "juan", nombre: "Juan", rol: "Barbero" },
-    { id: "matias", nombre: "Matías", rol: "Barbero" },
-    { id: "mauro", nombre: "Mauro", rol: "Barbero" },
-    { id: "nacho", nombre: "Nacho", rol: "Barbero" },
-    { id: "victor", nombre: "Víctor", rol: "Barbero" },
+    { id: "juan", nombre: "Juan Ignacio Gonzalez", corto: "Juan", rol: "Barbero" },
+    { id: "matias", nombre: "Matías Rios", corto: "Matías", rol: "Barbero" },
+    { id: "mauro", nombre: "Mauro Ortiz", corto: "Mauro", rol: "Barbero" },
+    { id: "nacho", nombre: "Nacho Labat", corto: "Nacho", rol: "Barbero" },
+    { id: "victor", nombre: "Víctor Ilparruchiere", corto: "Víctor", rol: "Barbero" },
   ],
 
   galeria: [
