@@ -149,33 +149,61 @@
     $$("[data-book]").forEach((btn) => btn.addEventListener("click", () => { reset(btn.dataset.book); $("#reservar").scrollIntoView(); }));
   })();
 
-  /* ---------- Reseñas de Google ---------- */
+  /* ---------- Reseñas de Google (carrusel de textos) ---------- */
   (function renderReviews() {
     const R = S.resenas;
     if (!R || !R.items || !R.items.length) return;
     const num = (n) => String(n).replace(".", ",");
     const stars = (v) => `<span class="stars" style="--v:${Number(v) || 0}" role="img" aria-label="${num(v)} de 5 estrellas"></span>`;
-    const G = `<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.2-3.9 7.1-9.7 7.1-17.1z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2.2 1.5-5 2.4-8.7 2.4-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
     const total = Number(R.total).toLocaleString("es-AR");
-    $("#rvSummary").innerHTML = `
-      <div class="rv-score"><b>${num(R.nota)}</b>${stars(R.nota)}<span>${G} ${total} opiniones en Google</span></div>
-      <div class="rv-actions">
-        <a class="btn" href="${h(R.url)}" target="_blank" rel="noopener">Dejá tu opinión</a>
-        <a class="btn btn-ghost" href="${h(R.url)}" target="_blank" rel="noopener">Ver todas en Google</a>
-      </div>`;
-    const tints = ["#b3262d", "#23457a", "#3a2a1e", "#6b5b3e", "#4a6b55"];
-    $("#rvGrid").innerHTML = R.items.map((r, i) => {
+    const items = R.items, n = items.length;
+
+    $("#rvStage").innerHTML = items.map((r, i) => {
       const b = r.barbero && barber(r.barbero);
-      return `<article class="rv-card reveal">
-        <header>
-          <span class="rv-avatar" style="background:${tints[i % tints.length]}">${h(r.nombre.trim()[0] || "?")}</span>
-          <div><b>${h(r.nombre)}</b><small>${stars(r.estrellas || 5)} ${h(r.fecha || "")}</small></div>
-          ${G}
-        </header>
-        <p>${h(r.texto).replace(/\n/g, "<br>")}</p>
-        ${b ? `<button class="rv-book" data-rvbook="${h(b.id)}">Reservar con ${h(b.corto || b.nombre)} →</button>` : ""}
-      </article>`;
+      return `<figure class="rv-slide${i ? "" : " on"}${r.texto.length > 280 ? " long" : ""}" aria-roledescription="opinión" aria-label="${i + 1} de ${n}"${i ? ' aria-hidden="true"' : ""}>
+        ${stars(r.estrellas || 5)}
+        <blockquote>${h(r.texto).replace(/\n+/g, " ")}</blockquote>
+        <figcaption><span><b>${h(r.nombre)}</b> · ${h(r.fecha || "")} · Google</span>
+          ${b ? `<button class="rv-book" data-rvbook="${h(b.id)}" tabindex="${i ? -1 : 0}">Reservar con ${h(b.corto || b.nombre)} →</button>` : ""}</figcaption>
+      </figure>`;
     }).join("");
+    $("#rvDots").innerHTML = items.map((_, i) => `<button aria-label="Ver opinión ${i + 1}"${i ? "" : ' class="on"'}></button>`).join("");
+    $("#rvSummary").innerHTML = `${stars(R.nota)} <b>${num(R.nota)}</b> · ${total} opiniones en Google ·
+      <a href="${h(R.url)}" target="_blank" rel="noopener">Ver todas</a> ·
+      <a href="${h(R.url)}" target="_blank" rel="noopener">Dejá tu opinión</a>`;
+
+    const slides = $$(".rv-slide"), dots = $$("#rvDots button");
+    let cur = 0, timer = null;
+    const show = (i) => {
+      cur = (i + n) % n;
+      slides.forEach((el, k) => {
+        el.classList.toggle("on", k === cur);
+        el.toggleAttribute("aria-hidden", k !== cur);
+        el.querySelectorAll("button").forEach((x) => (x.tabIndex = k === cur ? 0 : -1));
+      });
+      dots.forEach((d, k) => d.classList.toggle("on", k === cur));
+    };
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stop = () => { clearInterval(timer); timer = null; };
+    const play = () => { stop(); if (!reduce) timer = setInterval(() => show(cur + 1), 7000); };
+    const go = (i) => { show(i); play(); };
+    $("#rvPrev").addEventListener("click", () => go(cur - 1));
+    $("#rvNext").addEventListener("click", () => go(cur + 1));
+    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+    const box = $("#rvCarousel");
+    box.addEventListener("mouseenter", stop); box.addEventListener("mouseleave", play);
+    box.addEventListener("focusin", stop); box.addEventListener("focusout", play);
+    box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+    // deslizar con el dedo
+    let x0 = null;
+    box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); else play();
+    });
+    play();
+
     $$("[data-rvbook]").forEach((btn) => btn.addEventListener("click", () => { reset(btn.dataset.rvbook); $("#reservar").scrollIntoView(); }));
     const hr = $("#heroRating");
     hr.innerHTML = `${stars(R.nota)} <b>${num(R.nota)}</b> · ${total} opiniones en Google`;
