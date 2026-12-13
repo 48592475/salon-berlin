@@ -505,3 +505,117 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
 .barber { display: flex; flex-direction: column; }
 .barber h3 { text-wrap: balance; }
 .barber .actions { margin-top: auto; }
+
+/* ===========================================================
+   POSTE DE BARBERÍA 3D
+   Rayas en espiral animadas + sombreado cilíndrico + vidrio.
+   =========================================================== */
+.barber-pole {
+  --tube-w: 34px; --tube-h: 210px;
+  --period: 44px;                       /* ancho de un juego de rayas (perpendicular) */
+  --v-period: calc(var(--period) * 1.41421); /* cuánto se repite en vertical a 45° */
+  position: fixed; left: 34px; top: 50%; z-index: 45;
+  display: none; flex-direction: column; align-items: center;
+  transform: translateY(-50%);
+  filter: drop-shadow(8px 12px 14px rgba(0,0,0,.55));
+  cursor: pointer;
+}
+@media (min-width: 1360px) { .barber-pole { display: flex; } }
+
+/* soporte a la pared */
+.bp-bracket {
+  position: absolute; left: -34px; top: 38%; width: 36px; height: 7px; border-radius: 3px;
+  background: linear-gradient(180deg, #8a8a8a, #2a2a2a 55%, #111);
+}
+.bp-bracket::before { /* placa en la pared */
+  content: ""; position: absolute; left: -4px; top: -16px; width: 9px; height: 40px; border-radius: 3px;
+  background: linear-gradient(90deg, #1a1a1a, #6d6d6d 50%, #1a1a1a);
+}
+
+/* bocha de luz arriba */
+.bp-globe {
+  width: 42px; height: 42px; border-radius: 50%; margin-bottom: -5px; position: relative; z-index: 2;
+  background: radial-gradient(circle at 34% 28%, #fff 0 16%, #f6f1e6 38%, #d6cdbb 72%, #9a917f 100%);
+  box-shadow: inset -5px -7px 12px rgba(0,0,0,.25), 0 0 24px 6px rgba(255,236,190,.28);
+  animation: bp-glow 3.2s ease-in-out infinite alternate;
+}
+@keyframes bp-glow { to { box-shadow: inset -5px -7px 12px rgba(0,0,0,.25), 0 0 34px 12px rgba(255,236,190,.45); } }
+
+/* tapas cromadas */
+.bp-cap {
+  width: calc(var(--tube-w) + 12px); height: 15px; border-radius: 5px; position: relative; z-index: 2;
+  background: linear-gradient(90deg, #3c3c3c 0%, #bdbdbd 22%, #fff 36%, #9c9c9c 58%, #e0e0e0 72%, #3a3a3a 100%);
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.5), inset 0 -2px 2px rgba(0,0,0,.4);
+}
+.bp-cap::after {
+  content: ""; position: absolute; left: 3px; right: 3px; height: 3px; bottom: -3px; border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #2e2e2e, #cfcfcf 35%, #7a7a7a 70%, #2e2e2e);
+}
+.bp-cap--bottom::after { bottom: auto; top: -3px; border-radius: 3px 3px 0 0; }
+
+/* tubo con las rayas */
+.bp-tube {
+  position: relative; width: var(--tube-w); height: var(--tube-h); overflow: hidden;
+  background: #f2efe8; border-radius: 3px;
+}
+.bp-stripes {
+  position: absolute; left: 0; right: 0; top: calc(var(--v-period) * -1); height: calc(var(--tube-h) + var(--v-period) * 2);
+  background: repeating-linear-gradient(-45deg,
+    #c1272d 0 calc(var(--period) * .25),
+    #f6f3ec calc(var(--period) * .25) calc(var(--period) * .5),
+    #1f4e9c calc(var(--period) * .5) calc(var(--period) * .75),
+    #f6f3ec calc(var(--period) * .75) var(--period));
+  animation: bp-spin 1.6s linear infinite;
+  will-change: transform;
+}
+@keyframes bp-spin { to { transform: translateY(var(--v-period)); } }
+
+/* volumen del cilindro + reflejo del vidrio */
+.bp-glass {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 14%, rgba(0,0,0,0) 30%,
+      rgba(255,255,255,.18) 36%, rgba(255,255,255,.78) 41%, rgba(255,255,255,.18) 47%,
+      rgba(0,0,0,0) 58%, rgba(0,0,0,.22) 78%, rgba(0,0,0,.66) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.35), transparent 8%, transparent 92%, rgba(0,0,0,.35));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+}
+.bp-glass::after { /* segundo reflejo fino */
+  content: ""; position: absolute; top: 4%; bottom: 4%; left: 68%; width: 2px; border-radius: 2px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.45) 30%, rgba(255,255,255,.45) 70%, transparent);
+}
+
+/* base blanca (como la del local) */
+.bp-base {
+  width: 40px; height: 34px; margin-top: -2px; position: relative;
+  border-radius: 4px 4px 20px 20px / 4px 4px 26px 26px;
+  background: linear-gradient(90deg, #8f887a 0%, #e9e3d6 26%, #fff 40%, #d8d1c2 64%, #7d7668 100%);
+  box-shadow: inset 0 -6px 10px rgba(0,0,0,.25);
+}
+.bp-base::after { /* botoncito de abajo */
+  content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 9px; transform: translateX(-50%);
+  border-radius: 0 0 6px 6px; background: linear-gradient(90deg, #6e6e6e, #e6e6e6 45%, #5a5a5a);
+}
+
+/* cartelito al pasar el mouse */
+.bp-label {
+  position: absolute; left: calc(100% + 14px); top: 50%; white-space: nowrap;
+  transform: translate(-6px, -50%); opacity: 0; pointer-events: none;
+  font-family: var(--cond); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem;
+  background: var(--cream); color: var(--ink); padding: .5rem .8rem; border-radius: var(--radius);
+  transition: opacity .25s, transform .25s;
+}
+.bp-label::before { content: ""; position: absolute; left: -5px; top: 50%; width: 10px; height: 10px; background: var(--cream); transform: translateY(-50%) rotate(45deg); }
+.barber-pole:hover .bp-label, .barber-pole:focus-visible .bp-label { opacity: 1; transform: translate(0, -50%); }
+.barber-pole:hover .bp-stripes { animation-duration: .55s; }      /* gira más rápido */
+.barber-pole:focus-visible { outline: 2px solid var(--brass); outline-offset: 8px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-stripes, .bp-globe { animation: none; }
+}
+/* notebooks: versión más chica, pegada al borde */
+@media (min-width: 1100px) and (max-width: 1359px) {
+  .barber-pole { display: flex; left: 8px; transform: translateY(-50%) scale(.66); transform-origin: left center; }
+  .bp-bracket { display: none; }
+}
