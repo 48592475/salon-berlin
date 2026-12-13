@@ -66,6 +66,26 @@ const SITE = {
     { id: "victor", nombre: "Víctor Ilparruchiere", corto: "Víctor", rol: "Barbero" },
   ],
 
+  /* Reseñas reales copiadas de Google Maps (las elige el local).
+     Para actualizarlas: cambiá nota/total y los textos. "barbero" (opcional) = id del equipo. */
+  resenas: {
+    nota: 4.6,
+    total: 888,
+    url: "https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n%20Berl%C3%ADn%20Gurruchaga%201481%20Palermo",
+    items: [
+      { nombre: "María José M.", fecha: "Julio 2026", estrellas: 5,
+        texto: "El salón Berlín tiene una onda muy cool: está muy bien ambientado y cuenta con un barcito muy lindo que hace que la experiencia sea aún más agradable.\n\nPero lo más importante es la calidad humana y profesional del equipo. El barbero que le cortó el pelo a nuestro hijo Fermín (lamentablemente no sabemos su nombre) hizo un trabajo excelente: el corte quedó impecable y, además, fue muy amable y cálido conversando con él durante todo el proceso.\n\nLa verdad es que pasamos un muy lindo rato. ¡Muchas gracias!" },
+      { nombre: "Guido C.", fecha: "Julio 2026", estrellas: 5, barbero: "damian",
+        texto: "Dami, un genio siempre con buena onda y desplegando su magia en las tijeras!\nChueco, siempre dispuesto y luciendo un bigote digno de una barberia TOP!\nGenios! Ademas siempre bien musicalizado!" },
+      { nombre: "Nicolas H.", fecha: "Septiembre 2026", estrellas: 5, barbero: "matias",
+        texto: "Excelente servicio! Pase caminando por la puerta, entre sin saber ni tener referencias. Me cortó Matías. 10 puntos. Recomendable" },
+      { nombre: "Tobias N.", fecha: "2022", estrellas: 5, barbero: "nacho",
+        texto: "La mejor peluquería de Palermo. La atención es muy buena. Los turnos se respetan. La ambientación es muy buena. Siempre me atiendo con Nacho, de lo mejor! Super recomendable. Tiene descuento si pagas en efectivo. Siempre buena onda!" },
+      { nombre: "Dana V.", fecha: "Noviembre 2026", estrellas: 5,
+        texto: "Super recomendable. Vine a acompañar a mis amigos a que se corten el pelo y mientras esperaba me tome unos tragos. Super buena onda el de la barra." },
+    ],
+  },
+
   galeria: [
     { src: "img/fachada.jpg", alt: "Fachada de Salón Berlín con el poste de barbería" },
     { src: "img/interior.jpg", alt: "Interior del salón, sillón Chesterfield" },
