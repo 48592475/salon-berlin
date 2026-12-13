@@ -616,7 +616,8 @@ h1 em, h2 em, .big-quote em { font-style: italic; font-weight: 600; color: var(-
   --pole-scale: .28;
   position: relative; display: block; flex: 0 0 auto;
   width: calc(46px * var(--pole-scale)); height: calc(205px * var(--pole-scale));
-  transition: opacity .35s, transform .35s, width .35s;
+  transition: opacity .35s, transform .35s, width .35s, margin .35s;
 }
-.nav.scrolled .nav-pole { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+.nav.scrolled .nav-pole { opacity: 0; transform: translateY(-8px); pointer-events: none; width: 0; margin-right: -14px; }
+@media (max-width: 760px) { .nav.scrolled .nav-pole { margin-right: -10px; } }
 @media (max-width: 760px) { .nav-pole { --pole-scale: .24; } .nav-left { gap: 10px; } }
